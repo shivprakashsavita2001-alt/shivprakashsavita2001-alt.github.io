@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Prakash Sharma | Developer Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #050505; 
+            background-image: linear-gradient(rgba(0, 255, 204, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: #ccc; 
+            font-family: 'Courier New', Courier, monospace; 
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none; 
+        }
+
+        /* Preloader */
+        #preloader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #000; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #00ffcc; font-size: 1.5em; transition: opacity 0.5s ease; }
+        .boot-text { margin: 10px; width: 300px; text-align: left; }
+        .blink-cursor::after { content: '█'; animation: blink 0.5s infinite; }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline { position: fixed; top: 0; left: 0; transform: translate(-50%, -50%); border-radius: 50%; z-index: 9999; pointer-events: none; }
+        .cursor-dot { width: 6px; height: 6px; background-color: #00ffcc; box-shadow: 0 0 10px #00ffcc; }
+        .cursor-outline { width: 30px; height: 30px; border: 2px solid rgba(0, 255, 204, 0.5); }
+
+        /* Floating Social Bar */
+        .social-bar { position: fixed; left: 20px; bottom: 0; display: flex; flex-direction: column; align-items: center; z-index: 1000; }
+        .social-bar a { color: #00ffcc; text-decoration: none; font-size: 1.2em; margin-bottom: 20px; transition: 0.3s; cursor: none; writing-mode: vertical-rl; text-orientation: mixed; }
+        .social-bar a:hover { color: #fff; transform: translateY(-5px); text-shadow: 0 0 10px #00ffcc; }
+        .social-bar::after { content: ""; width: 1px; height: 90px; background-color: #00ffcc; margin-top: 10px; }
+
+        /* Navbar Design */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background-color: rgba(17, 17, 17, 0.9); backdrop-filter: blur(10px); border-bottom: 2px solid #00ffcc; box-shadow: 0 0 15px rgba(0, 255, 204, 0.2); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.8em; font-weight: bold; color: #fff; text-shadow: 0 0 5px #00ffcc; }
+        .nav-links { list-style: none; display: flex; gap: 30px; }
+        .nav-links li a { color: #fff; text-decoration: none; font-size: 1.1em; transition: 0.3s; cursor: none; }
+        .nav-links li a:hover { color: #00ffcc; text-shadow: 0 0 8px #00ffcc; }
+
+        section { padding: 100px 10%; margin-left: 40px; }
+        .section-title { font-size: 2.5em; color: #00ffcc; margin-bottom: 40px; text-transform: uppercase; border-bottom: 1px dashed #333; padding-bottom: 10px; display: inline-block; }
+        .section-title::before { content: "/> "; color: #fff; }
+
+        /* Hero & Profile Image */
+        .hero { height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+        .profile-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid #00ffcc; box-shadow: 0 0 25px rgba(0, 255, 204, 0.4); margin-bottom: 25px; animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0% { transform: translateY(0px); box-shadow: 0 0 25px rgba(0, 255, 204, 0.4); } 50% { transform: translateY(-10px); box-shadow: 0 0 40px rgba(0, 255, 204, 0.6); } 100% { transform: translateY(0px); box-shadow: 0 0 25px rgba(0, 255, 204, 0.4); } }
+        .hero p { font-size: 1.2em; color: #888; margin-bottom: 10px; }
+        
+        /* Glitch Effect */
+        .glitch { font-size: 4em; font-weight: bold; color: #fff; margin-bottom: 10px; position: relative; text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.025em -0.05em 0 rgba(0,255,0,0.75), 0.025em 0.05em 0 rgba(0,0,255,0.75); animation: glitch 2s infinite; }
+        @keyframes glitch { 0% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,0,0.75), -0.025em 0.05em 0 rgba(0,0,255,0.75); } 14% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,0,0.75), -0.025em 0.05em 0 rgba(0,0,255,0.75); } 15% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75), -0.05em -0.05em 0 rgba(0,0,255,0.75); } 49% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75), -0.05em -0.05em 0 rgba(0,0,255,0.75); } 50% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75), 0 -0.05em 0 rgba(0,0,255,0.75); } 99% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75), 0 -0.05em 0 rgba(0,0,255,0.75); } 100% { text-shadow: -0.025em 0 0 rgba(255,0,0,0.75), -0.025em -0.025em 0 rgba(0,255,0,0.75), -0.025em -0.05em 0 rgba(0,0,255,0.75); } }
+
+        .hero h2 { font-size: 2.5em; color: #00ffcc; margin-bottom: 20px; min-height: 50px; }
+        .typing-text::after { content: '|'; animation: blink 0.7s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 20px; padding: 12px 25px; border: 2px solid #00ffcc; border-radius: 5px; color: #00ffcc; background: transparent; text-decoration: none; font-size: 1.1em; transition: 0.3s; cursor: none; font-family: 'Courier New', Courier, monospace; font-weight: bold;}
+        .btn:hover { background-color: rgba(0, 255, 204, 0.1); box-shadow: 0 0 20px rgba(0, 255, 204, 0.4); transform: translateY(-3px); }
+
+        /* Timeline & React Node Animation */
+        .timeline { border-left: 2px solid #333; padding-left: 20px; margin-top: 20px; position: relative; }
+        .timeline-item { margin-bottom: 40px; position: relative; }
+        .react-logo { position: absolute; left: -35px; top: 0px; width: 28px; height: 28px; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease; }
+        .react-logo span { position: absolute; width: 100%; height: 35%; border: 2px solid #333; border-radius: 50%; transition: all 0.3s ease; }
+        .react-logo span:nth-child(1) { transform: rotate(0deg); }
+        .react-logo span:nth-child(2) { transform: rotate(60deg); }
+        .react-logo span:nth-child(3) { transform: rotate(120deg); }
+        .react-logo::after { content: ''; position: absolute; width: 6px; height: 6px; background-color: #333; border-radius: 50%; transition: all 0.3s ease; }
+        .spin-active .react-logo span { border-color: #00ffcc; box-shadow: 0 0 5px rgba(0, 255, 204, 0.5); }
+        .spin-active .react-logo::after { background-color: #00ffcc; box-shadow: 0 0 10px #00ffcc; }
+        .spin-active .react-logo { animation: reactSpin 3s linear infinite; }
+        @keyframes reactSpin { 100% { transform: rotate(360deg); } }
+        .timeline-item h3 { color: #fff; font-size: 1.5em; }
+        
+        /* Skills & Projects */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-top: 20px; }
+        .skill-box { background-color: #111; border: 1px solid #333; padding: 20px; text-align: center; font-size: 1.2em; font-weight: bold; color: #fff; transition: 0.3s; border-radius: 5px; }
+        .skill-box:hover { border-color: #00ffcc; box-shadow: 0 0 15px rgba(0, 255, 204, 0.2); color: #00ffcc; transform: translateY(-5px) scale(1.05); }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .project-card { background-color: #111; border: 1px solid #333; padding: 25px; border-radius: 10px; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+        .project-card:hover { border-color: #00ffcc; transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0, 255, 204, 0.15); }
+        .project-card h3 { color: #fff; margin-bottom: 15px; font-size: 1.5em; }
+        .tech-tags { margin-top: 15px; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+        .tech-tags span { background-color: #222; color: #00ffcc; font-size: 0.85em; padding: 5px 10px; border-radius: 3px; border: 1px dashed #00ffcc; }
+        .achievements-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; }
+        .achievement-item { display: flex; align-items: center; gap: 20px; background-color: #111; padding: 20px; border-left: 4px solid #00ffcc; border-radius: 0 10px 10px 0; transition: 0.3s; }
+        .achievement-item:hover { transform: translateX(10px); background-color: #151515; }
+        
+        /* Contact Form CSS */
+        #contact { text-align: center; }
+        .contact-container { max-width: 600px; margin: 0 auto; background: rgba(17, 17, 17, 0.8); padding: 40px; border-radius: 10px; border-left: 4px solid #00ffcc; text-align: left; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .contact-form input, .contact-form textarea { width: 100%; background: #0a0a0a; border: 1px solid #333; padding: 15px; color: #00ffcc; font-family: 'Courier New', Courier, monospace; font-size: 1.1em; border-radius: 5px; outline: none; transition: 0.3s; cursor: none;}
+        .contact-form input::placeholder, .contact-form textarea::placeholder { color: #555; }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: #00ffcc; box-shadow: 0 0 15px rgba(0, 255, 204, 0.2); }
+
+        footer { text-align: center; padding: 30px; background-color: #050505; border-top: 1px solid #333; margin-top: 50px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        
+        .hidden-element { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .show-element { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="boot-text" id="boot1"></div>
+        <div class="boot-text" id="boot2"></div>
+        <div class="boot-text blink-cursor" id="boot3"></div>
+    </div>
+
+    <div class="social-bar">
+        <a href="https://github.com/shivprakashsavita2001-alt" target="_blank">GitHub</a>
+        <a href="#" target="_blank">LinkedIn</a>
+    </div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <nav>
+        <div class="logo">&lt;Shiv/&gt;</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <img src="images/profile.jpg" alt="Shiv Prakash Sharma" class="profile-img hidden-element">
+        <p class="hidden-element delay-1">> Hello World, my name is</p>
+        <h1 class="glitch hidden-element delay-2" data-text="Shiv Prakash Sharma.">Shiv Prakash Sharma.</h1>
+        <h2 class="typing-text hidden-element delay-2" id="typewriter"></h2>
+        <p class="hidden-element delay-2" style="max-width: 600px;">
+            I am a software engineering student, passionate about building excellent logic, writing clean code, and solving complex problems.
+        </p>
+        <a href="#contact" class="btn hidden-element delay-2">Connect With Me</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title hidden-element">Education Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item hidden-element delay-1">
+                <div class="react-logo"><span></span><span></span><span></span></div>
+                <h3>B.Tech in Computer Science</h3>
+                <h4>AKTU (Dr. A.P.J. Abdul Kalam Technical University) | [2027]</h4>
+                <p>Focusing on core computer science subjects, logic building, and software development.</p>
+            </div>
+            <div class="timeline-item hidden-element delay-2">
+                <div class="react-logo"><span></span><span></span><span></span></div>
+                <h3>Intermediate</h3>
+                <h4>H R INTER COLLEGE KHALILABAD SANT KABIR NAGAR | [2023]</h4>
+            </div>
+            <div class="timeline-item hidden-element delay-1">
+                <div class="react-logo"><span></span><span></span><span></span></div>
+                <h3>High School</h3>
+                <h4>HERITAGE ACADEMY BARDAR GORAKHPUR [2021]</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title hidden-element">Tech Stack</h2>
+        <div class="skills-grid">
+            <div class="skill-box hidden-element">C</div>
+            <div class="skill-box hidden-element delay-1">C++</div>
+            <div class="skill-box hidden-element delay-2">Java</div>
+            <div class="skill-box hidden-element delay-1">HTML5 & CSS3</div>
+            <div class="skill-box hidden-element">JavaScript</div>
+            <div class="skill-box hidden-element delay-1">React</div>
+            <div class="skill-box hidden-element delay-2">Node.js</div>
+            <div class="skill-box hidden-element delay-1">Git & GitHub</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title hidden-element">My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card hidden-element">
+                <div>
+                    <h3>Web Tic-Tac-Toe (Smart AI)</h3>
+                    <p>An interactive web game featuring an invincible AI logic built with JavaScript. It implements advanced attack, defense, and center-capture algorithms.</p>
+                    <div class="tech-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+                </div>
+                <a href="https://shivprakashsavita2001-alt.github.io/WebTicTacToe/" target="_blank" class="btn">🔴 Live Demo</a>
+            </div>
+            <div class="project-card hidden-element delay-1">
+                <div>
+                    <h3>Tic-Tac-Toe vs Computer</h3>
+                    <p>A graphical desktop application developed using Java Swing, featuring an intuitive UI and a responsive random-move AI.</p>
+                    <div class="tech-tags"><span>Java</span><span>Java Swing</span><span>Algorithms</span></div>
+                </div>
+                <a href="https://github.com/shivprakashsavita2001-alt/TicTacToeGame" target="_blank" class="btn">🔴 Live / Source</a>
+            </div>
+            <div class="project-card hidden-element delay-2">
+                <div>
+                    <h3>Number Guessing Game</h3>
+                    <p>A Java-based console game utilizing random number generation, precise user input validation, and optimized logical loops.</p>
+                    <div class="tech-tags"><span>Java</span><span>Logic Building</span></div>
+                </div>
+                <a href="#" target="_blank" class="btn">🔴 Live / Source</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <h2 class="section-title hidden-element">Solo Achievements</h2>
+        <p class="hidden-element" style="color: #888; margin-bottom: 30px; font-size: 1.1em;">Highlighting my individual accomplishments, independent projects, and personal growth.</p>
+        <div class="achievements-list">
+            <div class="achievement-item hidden-element">
+                <span class="icon">📜</span>
+                <div>
+                    <h3>NPTEL Java Certification</h3>
+                    <p>Successfully completed the comprehensive Java programming course from NPTEL.</p>
+                    <a href="certificates/NPTEL JAVA.jpeg" target="_blank" class="btn" style="padding: 5px 15px; font-size: 0.9em; margin-top: 10px;">View Certificate</a>
+                </div>
+            </div>
+            <div class="achievement-item hidden-element delay-1">
+                <span class="icon">📜</span>
+                <div>
+                    <h3>IBM Python</h3>
+                    <p>Earned certification in Python programming fundamentals and logic building from IBM.</p>
+                    <a href="certificates/IBM-PYTHON.jpeg" target="_blank" class="btn" style="padding: 5px 15px; font-size: 0.9em; margin-top: 10px;">View Certificate</a>
+                </div>
+            </div>
+            <div class="achievement-item hidden-element delay-2">
+                <span class="icon">📜</span>
+                <div>
+                    <h3>HackerRank Python Basics</h3>
+                    <p>Proved problem-solving skills by clearing the Python Basics skill assessment on HackerRank.</p>
+                    <a href="certificates/HACKER RANK-PYTHON BASICS.jpeg" target="_blank" class="btn" style="padding: 5px 15px; font-size: 0.9em; margin-top: 10px;">View Certificate</a>
+                </div>
+            </div>
+            <div class="achievement-item hidden-element">
+                <span class="icon">📜</span>
+                <div>
+                    <h3>Oracle AI Foundations</h3>
+                    <p>Completed the foundational course on Artificial Intelligence concepts provided by Oracle.</p>
+                    <a href="certificates/ORACLE AI FOUNDATIONS.jpeg" target="_blank" class="btn" style="padding: 5px 15px; font-size: 0.9em; margin-top: 10px;">View Certificate</a>
+                </div>
+            </div>
+            <div class="achievement-item hidden-element delay-1">
+                <span class="icon">📜</span>
+                <div>
+                    <h3>Infosys C++</h3>
+                    <p>Certified in C++ programming and object-oriented concepts from Infosys Springboard.</p>
+                    <a href="certificates/INFOSYS-C++.jpeg" target="_blank" class="btn" style="padding: 5px 15px; font-size: 0.9em; margin-top: 10px;">View Certificate</a>
+                </div>
+            </div>
+            <div class="achievement-item hidden-element delay-2">
+                <span class="icon">📜</span>
+                <div>
+                    <h3>IIT Kanpur Cyber Quiz</h3>
+                    <p>Demonstrated knowledge in cybersecurity by participating and securing a rank in the IIT Kanpur Cyber Quiz.</p>
+                    <a href="certificates/IIT KANPUR CYBER QUIZ.jpeg" target="_blank" class="btn" style="padding: 5px 15px; font-size: 0.9em; margin-top: 10px;">View Certificate</a>
+                </div>
+            </div>
+            <div class="achievement-item hidden-element">
+                <span class="icon">📜</span>
+                <div>
+                    <h3>Softpro Machine Learning</h3>
+                    <p>Completed hands-on training and certification in Machine Learning algorithms from Softpro.</p>
+                    <a href="certificates/SOFTPRO-MACHINE LEARNING.jpeg" target="_blank" class="btn" style="padding: 5px 15px; font-size: 0.9em; margin-top: 10px;">View Certificate</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title hidden-element">Incoming Transmission</h2>
+        <p class="hidden-element" style="color: #888; margin-bottom: 30px;">Send a message directly to my inbox without leaving the terminal.</p>
+        
+        <div class="contact-container hidden-element delay-1">
+            <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                
+                <input type="text" name="name" placeholder="> Enter your Name" required>
+                <input type="email" name="email" placeholder="> Enter your Email" required>
+                <textarea name="message" rows="5" placeholder="> Type your message here..." required></textarea>
+                
+                <button type="submit" class="btn">Execute Submit()</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>Built with <span style="color: #00ffcc;">&lt;code&gt;</span> by Shiv Prakash Sharma</p>
+        <div>
+            <img src="https://api.visitorbadge.io/api/visitors?path=shivprakashsavita2001-alt.github.io.MyPortfolio&label=SYSTEM+HITS&labelColor=%23111&countColor=%2300ffcc&style=for-the-badge" alt="Live Visitor Counter" style="margin-top: 10px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,255,204,0.3);">
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            const boot1 = document.getElementById('boot1'); const boot2 = document.getElementById('boot2'); const boot3 = document.getElementById('boot3'); const preloader = document.getElementById('preloader');
+            setTimeout(() => { boot1.innerText = "> System Initializing..."; }, 300); setTimeout(() => { boot2.innerText = "> Bypassing Security..."; }, 1200); setTimeout(() => { boot3.innerText = "> Access Granted_"; }, 2000);
+            setTimeout(() => { preloader.style.opacity = "0"; setTimeout(() => { preloader.style.display = "none"; }, 500); }, 2800);
+        });
+
+        const cursorDot = document.querySelector('.cursor-dot'); const cursorOutline = document.querySelector('.cursor-outline');
+        window.addEventListener('mousemove', function(e) { cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`; cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" }); });
+
+        const observer = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('show-element'); } }); }, { threshold: 0.1 });
+        document.querySelectorAll('.hidden-element').forEach((el) => observer.observe(el));
+
+        // React Logo Spin Logic
+        const spinObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('spin-active');
+                } else {
+                    entry.target.classList.remove('spin-active');
+                }
+            });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.timeline-item').forEach((el) => spinObserver.observe(el));
+
+
+        const textArray = ["I build things for the web & PC.", "I write clean Java & C++ code.", "I create Smart Web Apps."]; let textIndex = 0; let charIndex = 0; let isDeleting = false;
+        function typeEffect() {
+            const currentText = textArray[textIndex]; const displayElement = document.getElementById("typewriter");
+            if (isDeleting) { displayElement.innerText = currentText.substring(0, charIndex - 1); charIndex--; } else { displayElement.innerText = currentText.substring(0, charIndex + 1); charIndex++; }
+            let timeout = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentText.length) { timeout = 2000; isDeleting = true; } else if (isDeleting && charIndex === 0) { isDeleting = false; textIndex = (textIndex + 1) % textArray.length; timeout = 500; }
+            setTimeout(typeEffect, timeout);
+        }
+        document.addEventListener("DOMContentLoaded", function() { setTimeout(typeEffect, 3500); }); 
+    </script>
+</body>
+</html>

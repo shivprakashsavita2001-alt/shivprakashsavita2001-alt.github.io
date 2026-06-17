@@ -1,0 +1,205 @@
+/* Reset margins aur basic setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace; /* Asli coder wali font */
+}
+
+/* Dark Theme Background */
+body {
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+}
+
+/* Navigation Bar Styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(10, 10, 10, 0.95);
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid #00ffcc;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #e0e0e0;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #00ffcc;
+    text-shadow: 0 0 8px #00ffcc;
+}
+
+/* Hero Section Styling */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.console-text {
+    color: #00ff00; /* Terminal Green */
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.highlight {
+    color: #00ffcc; /* Neon Cyan */
+}
+
+.hero h2 {
+    font-size: 2rem;
+    color: #8892b0;
+    margin-bottom: 25px;
+}
+
+.btn-group {
+    margin-top: 40px;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 25px;
+    text-decoration: none;
+    border: 1px solid #00ffcc;
+    border-radius: 4px;
+    margin: 0 10px;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #00ffcc;
+    color: #0a0a0a;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: transparent;
+    color: #00ffcc;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+}
+
+.secondary-btn {
+    color: #00ffcc;
+}
+
+.secondary-btn:hover {
+    background: rgba(0, 255, 204, 0.1);
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+}
+
+
+/* General Section Styling */
+.section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    color: #e0e0e0;
+    margin-bottom: 40px;
+    border-bottom: 1px dashed #333;
+    padding-bottom: 10px;
+}
+
+.section-title span {
+    color: #00ff00; /* Terminal green cursor */
+}
+
+/* Timeline Styling */
+.timeline {
+    position: relative;
+    border-left: 2px solid #00ffcc;
+    padding-left: 30px;
+    margin-left: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -37px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background-color: #0a0a0a;
+    border: 2px solid #00ffcc;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ffcc;
+}
+
+.timeline-content h3 {
+    color: #00ffcc;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.timeline-content .institute {
+    color: #8892b0;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.timeline-content .details {
+    color: #a8b2d1;
+    line-height: 1.6;
+}
+
+/* Skills Styling */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.skill-tag {
+    background: rgba(0, 255, 204, 0.05);
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    transition: 0.3s;
+    cursor: default;
+}
+
+.skill-tag:hover {
+    background: #00ffcc;
+    color: #0a0a0a;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+    transform: translateY(-3px);
+}
